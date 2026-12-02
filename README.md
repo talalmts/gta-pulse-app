@@ -4,10 +4,7 @@
 
 > ⚠️ **Unofficial fan project.** It isn't affiliated with, endorsed by or connected to Rockstar Games or Take-Two Interactive. "Grand Theft Auto" is their trademark. The project uses no game assets and processes only public data from official APIs.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/stack-dark.png">
-  <img alt="GTA Pulse stack: Twitch and Kick into Python producers, Kafka with Karapace, Spark Structured Streaming, ClickHouse and a Taipy dashboard, with a Parquet archive" src="docs/images/stack.png">
-</picture>
+![GTA Pulse stack: Twitch and Kick into Python producers, Kafka with Karapace, Spark Structured Streaming, ClickHouse and a Taipy dashboard, with a Parquet archive](docs/images/stack.png)
 
 Everything here is open source: Apache Kafka, Karapace, Apache Spark (PySpark), ClickHouse and Taipy, all in one Docker Compose file.
 

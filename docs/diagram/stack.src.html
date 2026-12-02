@@ -9,7 +9,7 @@
  * All colors/fonts flow through the :root tokens — tweak tokens, not scattered values. */
 :root {
   color-scheme: light;
-  --color-paper:   oklch(98.5% 0.004 250);
+  --color-paper:   #ffffff;
   --color-paper-2: oklch(96.5% 0.005 252);
   --color-rule:    oklch(93% 0.007 255);    /* graph-paper grid */
   --color-rule-2:  oklch(83% 0.011 255);    /* hairline borders */
@@ -35,7 +35,7 @@
   --radius-card: 10px; --radius-tile: 12px;
   /* translucent veil behind node label text: matches paper on plain canvas, blends into
      group tints instead of punching an off-color rectangle through them */
-  --color-veil: oklch(98.5% 0.004 250 / .78);
+  --color-veil: rgb(255 255 255 / .85);
 }
 /* Dark variant: set data-theme="dark" on <html>. Tiles stay white — brand logos are drawn
    for light grounds. Everything (arrowheads via context-stroke, legend via border-color)
@@ -83,10 +83,7 @@ h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 
 .scroller { overflow-x: auto; border: 1px solid var(--color-rule-2); border-radius: var(--radius-card); }
 /* CANVAS SIZE: set width/height here AND on svg.edges AND its viewBox — keep the three in sync */
 .canvas { position: relative; width: 1210px; height: 600px; background: var(--color-paper);
-  background-image:
-    linear-gradient(var(--color-rule) 1px, transparent 1px),
-    linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
-  background-size: 24px 24px; background-position: -1px -1px; }
+}
 
 .group { position:absolute; border-radius: var(--radius-tile); }
 /* group labels are names like node names (display font), written in the brand's own case.
