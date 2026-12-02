@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TwitchStreamSnapshot",
+  "type": "object",
+  "properties": {
+    "poll_id": {
+      "type": "string"
+    },
+    "polled_at_ms": {
+      "type": "integer"
+    },
+    "stream_id": {
+      "type": "string"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "user_login": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "viewer_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "language": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "is_mature": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "poll_id",
+    "polled_at_ms",
+    "stream_id",
+    "user_login",
+    "viewer_count"
+  ],
+  "additionalProperties": true
+}

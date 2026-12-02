@@ -1,0 +1,7 @@
+taipy-gui>=4.1,<5
+# taipy-gui 4.1 pins Flask-SocketIO 5.4.1, which breaks on Flask 3.1.3+ (RequestContext.session
+# became read-only), so the page loads blank. Lift this once taipy-gui moves past it.
+flask>=3.1,<3.1.3
+clickhouse-connect>=0.8,<1
+pandas>=2.2,<3
+confluent-kafka>=2.6,<3

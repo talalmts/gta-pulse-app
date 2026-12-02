@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "YouTubeVideoStats",
+  "type": "object",
+  "properties": {
+    "polled_at_ms": {
+      "type": "integer"
+    },
+    "video_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "channel_title": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": "string"
+    },
+    "view_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "like_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "comment_count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "polled_at_ms",
+    "video_id",
+    "view_count"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "RedditItem",
+  "type": "object",
+  "properties": {
+    "created_utc": {
+      "type": "number"
+    },
+    "fetched_at_ms": {
+      "type": "integer"
+    },
+    "kind": {
+      "enum": [
+        "post",
+        "comment"
+      ]
+    },
+    "id": {
+      "type": "string"
+    },
+    "subreddit": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string",
+      "x-pii": true
+    },
+    "title": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "score": {
+      "type": "integer"
+    },
+    "num_comments": {
+      "type": "integer"
+    },
+    "permalink": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "created_utc",
+    "fetched_at_ms",
+    "kind",
+    "id",
+    "subreddit",
+    "author"
+  ],
+  "additionalProperties": true
+}

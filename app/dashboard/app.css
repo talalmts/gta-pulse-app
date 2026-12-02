@@ -1,0 +1,660 @@
+/* GTA Pulse: "broadcast control room in daylight".
+   Cool paper, ink-navy type, one tally-light red reserved for live status and spikes.
+   Platform colours (Twitch purple, Kick green) appear only as data.
+   Colour values are mirrored in app.py (INK, TWITCH, KICK...) for the Plotly charts. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap");
+
+:root {
+  --paper: #eef1f4;
+  --surface: #ffffff;
+  --ink: #142033;
+  --muted: #5a6678;
+  --rule: #d5dbe3;
+  --rule-soft: #e7ebf0;
+  --tally: #d93a2b;
+  --tally-wash: #fbebe9;
+  --twitch: #7c3aed;
+  --kick: #1f9d0e;
+  --font: "Archivo", system-ui, sans-serif;
+}
+
+body,
+.MuiTypography-root,
+.MuiButtonBase-root,
+.MuiInputBase-root,
+.MuiTableCell-root {
+  font-family: var(--font) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Taipy's root container: one centred column with a real gutter. */
+#root > div,
+.taipy-content,
+main {
+  max-width: 1320px;
+  margin-inline: auto;
+}
+body > #root {
+  padding: 0 32px 48px;
+}
+
+/* ---------------------------------------------------------------- top bar */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+.wordmark {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+.status,
+.status p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.status p::before {
+  /* the tally light */
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--tally);
+  box-shadow: 0 0 0 3px var(--tally-wash);
+  vertical-align: 1px;
+}
+.rolebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.rolebar-label {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Toggles (role switcher, source tabs): a recessed track with a raised white thumb,
+   not a filled black pill, so the control reads as a setting rather than a shout. */
+.taipy-toggle .MuiToggleButtonGroup-root {
+  background: #e3e8ee;
+  border: 0;
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+.taipy-toggle .MuiToggleButton-root {
+  border: 0 !important;
+  border-radius: 6px !important;
+  height: 28px;
+  padding: 0 14px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  color: var(--muted);
+  line-height: 1;
+}
+.taipy-toggle .MuiToggleButton-root:hover {
+  background: transparent;
+  color: var(--ink);
+}
+.taipy-toggle .MuiToggleButton-root.Mui-selected,
+.taipy-toggle .MuiToggleButton-root.Mui-selected:hover {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 32, 51, 0.12), 0 0 0 1px rgba(20, 32, 51, 0.06);
+}
+.taipy-toggle .MuiToggleButton-root:focus-visible {
+  outline: 2px solid var(--twitch);
+  outline-offset: 1px;
+}
+
+.rolebar {
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+.rolebar-label {
+  font-size: 0.8125rem;
+}
+.rolebar-gap {
+  margin-left: 10px;
+  padding-left: 20px;
+  border-left: 1px solid var(--rule);
+}
+.viewer-input {
+  width: 132px;
+}
+.viewer-input .MuiInputBase-root {
+  height: 34px;
+  background: var(--surface);
+  font-size: 0.8125rem;
+  border-radius: 8px;
+}
+.viewer-input .MuiInputBase-input {
+  padding: 0 10px;
+}
+.viewer-input .MuiOutlinedInput-notchedOutline {
+  border-color: var(--rule);
+}
+.viewer-input .MuiInputBase-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #b9c2ce;
+}
+.viewer-input .Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--ink) !important;
+  border-width: 1px !important;
+}
+
+/* ---------------------------------------------------------------- chat by streamer tile */
+.tile {
+  padding: 20px 24px 24px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.tile-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 4px;
+}
+.caption-line.inline {
+  display: inline;
+}
+.caption-line.strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.streamer-select {
+  min-width: 220px;
+}
+.streamer-select .MuiFormControl-root {
+  margin: 0;
+  width: 100%;
+}
+.streamer-select .MuiInputBase-root {
+  font-size: 0.875rem;
+  border-radius: 8px;
+  background: var(--surface);
+}
+.streamer-select .MuiSelect-select {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.streamer-select .MuiOutlinedInput-notchedOutline {
+  border-color: var(--rule);
+}
+.streamer-select .MuiInputLabel-root {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.streamer-select .MuiInputLabel-root:not(.MuiInputLabel-shrink) {
+  transform: translate(14px, 9px) scale(1);
+}
+.subhead {
+  margin-top: 20px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.tile .data-table .MuiPaper-root {
+  border-radius: 6px;
+}
+.key-bar::before {
+  height: 10px !important;
+  width: 10px !important;
+  vertical-align: 0 !important;
+}
+
+.role-note {
+  padding: 10px 0 0;
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+.role-note > *,
+.role-note p {
+  display: inline;
+  margin: 0;
+}
+.role-note .muted {
+  margin-left: 6px;
+}
+.muted {
+  color: var(--muted);
+}
+code {
+  font-family: var(--font);
+  font-weight: 600;
+  background: var(--rule-soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------------- hero */
+.hero {
+  margin-top: 28px;
+  padding: 24px 24px 8px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+.readout-num {
+  font-size: clamp(3rem, 7vw, 5.25rem) !important;
+  font-weight: 800 !important;
+  font-stretch: 125%;
+  line-height: 0.95 !important;
+  letter-spacing: -0.03em;
+}
+.readout-label {
+  font-size: 1.375rem !important;
+  font-weight: 500 !important;
+  font-stretch: 100%;
+  color: var(--muted);
+}
+
+/* The key doubles as the chart legend. */
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 18px 0 4px;
+  font-size: 0.9375rem;
+}
+.key-item {
+  color: var(--muted);
+}
+.key-item::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin-right: 7px;
+  border-radius: 2px;
+  vertical-align: 4px;
+}
+.key-total::before { background: var(--ink); height: 4px; }
+.key-twitch::before { background: var(--twitch); }
+.key-kick::before { background: var(--kick); }
+.key-soft::before { background: #9aa6b6; height: 8px; vertical-align: 1px; }
+.key-total.key-item::before { height: 4px; }
+.sources .key { margin-top: 0; }
+
+.empty {
+  padding: 28px 24px;
+  border: 1px dashed var(--rule);
+  border-radius: 6px;
+  color: var(--muted);
+  max-width: 72ch;
+}
+.empty p { margin: 0; }
+.key-total { margin-right: 14px; }
+.key-num {
+  font-weight: 700;
+  margin-right: 14px;
+}
+
+.taipy-chart {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ---------------------------------------------------------------- stat band */
+.band {
+  margin-top: 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.stat {
+  padding: 16px 20px;
+  border-left: 1px solid var(--rule);
+}
+.band > .stat:first-child,
+.band > div:first-child > .stat {
+  border-left: 0;
+}
+.stat p {
+  margin: 0;
+}
+.stat-label {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.stat-num {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.875rem !important;
+  font-weight: 700 !important;
+  font-stretch: 112%;
+  line-height: 1.1 !important;
+}
+.stat-sub {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.stat-alert {
+  background: var(--tally-wash);
+  box-shadow: inset 0 3px 0 var(--tally);
+}
+.stat-alert .stat-num {
+  color: var(--tally);
+}
+
+.alerts {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--tally);
+  background: var(--tally-wash);
+  border-radius: 0 6px 6px 0;
+}
+.alerts p {
+  margin: 2px 0;
+}
+
+/* ---------------------------------------------------------------- sections */
+.section {
+  margin-top: 44px;
+}
+.section h3,
+.section h4 {
+  margin: 0 0 2px;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  font-stretch: 106%;
+  letter-spacing: -0.005em;
+}
+.section h4 {
+  margin-top: 28px;
+  font-size: 1rem;
+}
+.caption-line {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.section h3 + .data-table,
+.section h3 + div .data-table {
+  margin-top: 12px;
+}
+.role-chip {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- tables */
+.data-table {
+  margin-top: 12px;
+}
+.data-table .MuiPaper-root {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+.data-table .MuiTableCell-root {
+  font-size: 0.875rem;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--rule-soft);
+  color: var(--ink);
+}
+.data-table .MuiTableCell-head {
+  background: var(--surface);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
+}
+.data-table .MuiTableBody-root .MuiTableRow-root:hover .MuiTableCell-root {
+  background: #f6f8fa;
+}
+
+/* ---------------------------------------------------------------- sources */
+.sources .tabs-unused {
+  margin: 12px 0 16px;
+}
+.gov {
+  max-width: 72ch;
+}
+.gov-button .MuiButton-root,
+.gov-button.MuiButton-root {
+  margin: 4px 0 8px;
+  text-transform: none;
+  font-weight: 600;
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+  border-radius: 6px;
+}
+.gov-result p {
+  margin: 6px 0;
+}
+
+.footnote {
+  display: block;
+  margin-top: 56px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- small screens */
+@media (max-width: 900px) {
+  body > #root { padding: 0 16px 32px; }
+  .band { grid-template-columns: 1fr 1fr !important; }
+  .stat { border-left: 0; border-top: 1px solid var(--rule); }
+  .section .taipy-layout,
+  .taipy-layout.section { grid-template-columns: 1fr !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+
+.data-table .MuiTableContainer-root { overflow-x: auto; }
+@media (max-width: 900px) {
+  .rolebar { flex-wrap: wrap; }
+  .rolebar-gap { margin-left: 0; padding-left: 0; border-left: 0; }
+  .rolebar-label { white-space: nowrap; }
+  .viewer-input { width: 160px; }
+  .streamer-select { width: 100%; }
+}
+
+.role-chip { text-transform: capitalize; }
+.key-bar { margin-right: 12px; }
+
+/* ---------------------------------------------------------------- tiles: one card, one header pattern */
+.tile {
+  padding: 20px 24px 24px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  min-width: 0;
+}
+.tile-head {
+  min-height: 52px;
+  align-items: center;
+}
+.tile-head h3 {
+  margin: 0 0 2px;
+}
+.tile-head .caption-line {
+  margin-bottom: 0;
+}
+.tile .data-table {
+  margin-top: 12px;
+}
+.tile .empty {
+  margin-top: 8px;
+}
+.section.taipy-layout > .tile,
+.section > div > .tile {
+  height: 100%;
+  box-sizing: border-box;
+}
+/* key spans sit inline inside one markdown paragraph, so flex gap doesn't reach them */
+.key p { margin: 0; }
+.key-item { margin-right: 14px; }
+.key-item:last-child { margin-right: 0; }
+.tile-head .key { margin: 0; }
+.sources .key { margin: 8px 0 4px; }
+.hero .key-twitch,
+.hero .key-kick { margin-right: 6px; }
+
+/* live feed: no nested scroll box; the 20 newest rows just flow, newest on top */
+
+.feed-note {
+  margin-left: 8px;
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+/* live feed as a chat log: one line per message, fixed columns, newest on top */
+.feed {
+  display: block;
+  margin-top: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.feed p {
+  margin: 0;
+  padding: 7px 14px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--rule-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.feed p:last-child { border-bottom: 0; }
+.feed strong {
+  display: inline-block;
+  width: 76px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.feed em {
+  display: inline-block;
+  width: 150px;
+  font-style: normal;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+.feed code {
+  display: inline-block;
+  width: 130px;
+  padding: 0;
+  background: none;
+  font-weight: 400;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+@media (max-width: 900px) {
+  .feed p { white-space: normal; }
+  .feed em, .feed code { width: auto; margin-right: 8px; }
+}
+
+/* ---------------------------------------------------------------- new tiles */
+.key-dotted::before { background: repeating-linear-gradient(90deg, #7a8699 0 3px, transparent 3px 5px) !important; }
+.key-spike::before {
+  width: 9px !important; height: 9px !important; border-radius: 50% !important;
+  background: var(--tally) !important; vertical-align: 0 !important;
+}
+.hero .key-spike { margin-left: 14px; }
+.tile .key { margin: 8px 0 0; }
+.tile-head .key { margin: 0; }
+
+/* Just went live: reuses the feed's log layout with its own column widths */
+.rows-live strong { width: 64px; }
+.rows-live em { width: 170px; }
+.rows-live code { width: 70px; }
+
+/* Pipeline health: one cell per source, coloured dot by freshness */
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.health {
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+.health p { margin: 0; }
+.health-name {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.health-name::before {
+  content: "";
+  display: inline-block;
+  width: 8px; height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #b9c2ce;
+  vertical-align: 1px;
+}
+.health-age {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.0625rem !important;
+  font-weight: 700 !important;
+}
+.health-ok .health-name::before { background: var(--kick); }
+.health-slow .health-name::before { background: #c77700; }
+.health-stalled { background: var(--tally-wash); border-color: #f3c5c0; }
+.health-stalled .health-name::before { background: var(--tally); }
+.health-stalled .health-age { color: var(--tally); }
+.health-none .health-age { color: var(--muted); font-weight: 500 !important; }
+
+.audit-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.audit-hint { flex-basis: 100%; font-size: 0.8125rem; }

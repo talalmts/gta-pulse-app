@@ -1,0 +1,10 @@
+.env
+data/archive/*
+!data/archive/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+data/backfill/
+*.log
+docs/diagram/icons/
